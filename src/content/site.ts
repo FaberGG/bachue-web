@@ -189,6 +189,7 @@ export const team: Member[] = [
     role: 'Líder de proyecto · Desarrollador',
     bio: 'Full-stack con foco en arquitecturas escalables y seguridad. Coordina el proyecto y la relación con el cliente.',
     github: 'FaberGG',
+    email: 'johnnavia@unicauca.edu.co',
   },
   {
     name: 'Santiago Enrique Bastidas Estrada',
