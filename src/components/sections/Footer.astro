@@ -1,11 +1,11 @@
 ---
 import Iso from '../ui/Iso.astro';
-import { site, nav, team, contact, contactHref, credits } from '../../content/site';
+import { site, nav, team, contact, contactHref, teamEmails, credits } from '../../content/site';
 
 const cards = [
   {
-    title: contact.email ? 'Para escribirnos, es aquí.' : 'Encuéntranos en GitHub.',
-    link: contact.email || contact.fallbackLabel,
+    title: 'Para escribirnos, es aquí.',
+    link: contact.email || `Correo al equipo (${teamEmails.length})`,
     href: contactHref,
     color: '--c-gold',
   },
@@ -26,7 +26,7 @@ const cards = [
     <ul class="footer__cards">
       {
         cards.map((c) => (
-          <li class="fcard" style={`--hover-color: var(${c.color})`}>
+          <li class="fcard" style={`--hover-color: var(${c.color})`} data-footer-card>
             <a
               href={c.href}
               class="fcard__link"
@@ -73,7 +73,9 @@ const cards = [
       </div>
     </div>
 
-    <p class="footer__word" data-fit aria-hidden="true">{site.name}</p>
+    <div class="footer__word-wrap">
+      <p class="footer__word" data-fit aria-hidden="true" data-footer-word>{site.name}</p>
+    </div>
 
     <div class="footer__legal">
       <p>{credits.copyright}</p>
@@ -83,9 +85,11 @@ const cards = [
 </footer>
 
 <style>
+  /* Tarjeta final sobre el fondo vivo (mismo lenguaje que el equipo al alejarse) */
   .footer {
     position: relative;
-    z-index: 1;
+    z-index: 3;
+    border-radius: 4rem 4rem 0 0;
     background: var(--c-river-deep);
     color: var(--c-paper);
     overflow: clip;
@@ -94,7 +98,9 @@ const cards = [
     display: grid;
     gap: 6rem;
     padding: 6rem var(--gutter) 3rem;
-    will-change: transform;
+  }
+  .footer__word-wrap {
+    overflow: clip;
   }
 
   .footer__cards {

@@ -15,6 +15,7 @@ import {
   initCaseStudy,
   initAccordion,
   initFooter,
+  initClosing,
   initVideos,
 } from './motion/sections';
 
@@ -44,6 +45,7 @@ async function boot() {
     initSplit();
     initReveal();
     initParallax();
+    initClosing();
     initFooter();
     initHeroScroll();
   }

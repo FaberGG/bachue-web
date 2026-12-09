@@ -1,23 +1,44 @@
 ---
+/**
+ * Contacto: sección transparente sobre el fondo vivo. El equipo (tarjeta
+ * dorada) se aleja al hacer scroll y "¿Hablamos?" crece desde atrás
+ * (ver initClosing en sections.ts).
+ */
 import Phone from '../ui/Phone.astro';
 import ButtonPill from '../ui/ButtonPill.astro';
-import { cta, contact, contactHref } from '../../content/site';
+import { cta, team, contactHref } from '../../content/site';
+const writers = team.filter((m) => m.email);
 ---
 
-<section id="contacto" class="cta section" data-nav="dark" aria-labelledby="cta-title">
+<section id="contacto" class="cta" data-bg-window data-bg-state="1" data-nav="light" aria-labelledby="cta-title">
   <div class="cta__float" aria-hidden="true">
     <Phone media="C10-componente-agua" alt="" width={220} class="cta__phone cta__phone--a" />
     <Phone media="C07-mapa-estacion" alt="" width={180} class="cta__phone cta__phone--b" />
-    <Phone media="C15-ficha-sin-conexion" alt="" width={140} class="cta__phone cta__phone--c" />
   </div>
 
   <div class="cta__content">
-    <h2 id="cta-title" class="cta__title display" data-split>{cta.title}</h2>
+    <p class="eyebrow cta__label">Contacto</p>
+    <h2 id="cta-title" class="cta__title display" data-cta-title data-fit data-fit-max="0.86">{cta.title}</h2>
     <p class="lead cta__text" data-reveal>{cta.text}</p>
     <div data-reveal>
-      <ButtonPill href={contactHref} variant="ink">
-        {contact.email ? cta.button : `${cta.button} en GitHub`}
-      </ButtonPill>
+      <ButtonPill href={contactHref} variant="paper">{cta.button}</ButtonPill>
+    </div>
+
+    <div class="cta__mail">
+      <p class="eyebrow cta__mail-label" data-reveal>O escríbele directamente a</p>
+      <ul class="cta__people">
+        {
+          writers.map((m) => (
+            <li data-reveal>
+              <a href={`mailto:${m.email}`} class="person" data-cursor="link">
+                <span class="person__name">{m.short}</span>
+                <span class="person__role">{m.role}</span>
+                <span class="person__mail">{m.email}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -25,9 +46,9 @@ import { cta, contact, contactHref } from '../../content/site';
 <style>
   .cta {
     position: relative;
-    background: var(--c-gold);
-    color: var(--c-ink);
-    padding: 10rem var(--gutter) 16rem;
+    z-index: 2;
+    color: var(--c-paper);
+    padding: 14rem var(--gutter) 14rem;
     overflow: clip;
     text-align: center;
   }
@@ -38,47 +59,116 @@ import { cta, contact, contactHref } from '../../content/site';
     justify-items: center;
     gap: 3.2rem;
   }
+  .cta__label {
+    color: var(--c-gold);
+  }
   .cta__title {
-    font-size: var(--fs-display);
+    font-size: 10vw; /* data-fit lo ajusta al ancho */
+    line-height: 0.82;
+    white-space: nowrap;
+    transform-origin: 50% 70%;
   }
   .cta__text {
     max-width: 34ch;
   }
+
+  .cta__mail {
+    display: grid;
+    gap: 2rem;
+    width: 100%;
+    max-width: 112rem;
+    margin-top: 6rem;
+  }
+  .cta__mail-label {
+    opacity: 0.7;
+  }
+  .cta__people {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .cta__people {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1025px) {
+    .cta__people {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cta__people li:nth-child(4) {
+      grid-column-start: 1;
+    }
+  }
+  .person {
+    display: grid;
+    gap: 0.4rem;
+    padding: 2rem 2.4rem;
+    border-radius: 2rem;
+    text-align: left;
+    background: rgb(243 247 242 / 0.07);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 0 1px rgb(243 247 242 / 0.12) inset;
+    transition:
+      background-color var(--dur-color) var(--ease-out-expo-soft),
+      color var(--dur-color) var(--ease-out-expo-soft),
+      transform var(--dur-base) var(--ease-out-quint);
+  }
+  .person:hover,
+  .person:focus-visible {
+    background: var(--c-gold);
+    color: var(--c-ink);
+    transform: scale(0.97);
+  }
+  .person__name {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 1.7vw, 2.6rem);
+    line-height: var(--lh-snug);
+    text-transform: uppercase;
+  }
+  .person__role {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .person__mail {
+    margin-top: 0.8rem;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
   .cta__float {
     display: none;
   }
   @media (min-width: 1025px) {
     .cta {
-      padding-block: 16rem 20rem;
+      padding-block: 18rem 16rem;
     }
     .cta__float {
       display: block;
       position: absolute;
       inset: 0;
     }
-    :global(.cta__phone) {
+    /* .cta__float + clase: gana al position:relative del propio Phone */
+    .cta__float :global(.cta__phone) {
       position: absolute;
     }
+    /* a los costados del texto y los correos, nunca sobre el título */
     :global(.cta__phone--a) {
-      width: 15rem;
-      left: 6%;
-      top: 18%;
+      width: 11rem;
+      left: 2.5%;
+      top: 34%;
       rotate: -8deg;
       animation: float-big 6s var(--ease-in-out-quad) infinite;
     }
     :global(.cta__phone--b) {
-      width: 12rem;
-      right: 9%;
-      top: 12%;
+      width: 11rem;
+      right: 4%;
+      top: 36%;
       rotate: 7deg;
       animation: float-big 3s var(--ease-in-out-quad) infinite;
-    }
-    :global(.cta__phone--c) {
-      width: 9rem;
-      right: 20%;
-      bottom: 14%;
-      rotate: -4deg;
-      animation: float-small 4.5s var(--ease-in-out-quad) infinite;
     }
   }
 </style>

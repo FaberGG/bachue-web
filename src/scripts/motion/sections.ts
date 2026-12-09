@@ -213,22 +213,67 @@ export function initAccordion() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Footer en cortina (§5.9)                                             */
+/* Cierre: el equipo se aleja como una tarjeta y "¿Hablamos?" crece    */
+/* desde el fondo vivo. Luego el footer sube como otra tarjeta.        */
 /* ------------------------------------------------------------------ */
+export function initClosing() {
+  const team = document.querySelector<HTMLElement>('#equipo');
+  const cta = document.querySelector<HTMLElement>('#contacto');
+  const title = cta?.querySelector<HTMLElement>('[data-cta-title]');
+  if (!team || !cta) return;
+
+  const mm = gsap.matchMedia();
+  mm.add({ desktop: DESKTOP, mobile: '(max-width: 1024px)' }, (ctx) => {
+    const { desktop } = ctx.conditions as { desktop: boolean };
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: cta,
+        start: 'top bottom', // cuando el final del equipo toca el borde inferior
+        end: desktop ? 'top 15%' : 'top 30%',
+        scrub: 0.3,
+      },
+    });
+    // la tarjeta dorada se encoge desde arriba: su borde inferior sube y se redondea
+    tl.fromTo(
+      team,
+      { scale: 1, borderBottomLeftRadius: '4rem', borderBottomRightRadius: '4rem' },
+      {
+        scale: desktop ? 0.86 : 0.93,
+        borderBottomLeftRadius: '8rem',
+        borderBottomRightRadius: '8rem',
+        ease: 'power1.in',
+      },
+      0,
+    );
+    if (title) {
+      tl.fromTo(title, { scale: 0.55, autoAlpha: 0.15, yPercent: 30 }, { scale: 1, autoAlpha: 1, yPercent: 0, ease: 'power2.out' }, 0);
+    }
+  });
+}
+
 export function initFooter() {
   const footer = document.querySelector<HTMLElement>('[data-footer]');
-  const inner = footer?.querySelector<HTMLElement>('.footer__inner');
-  if (!footer || !inner) return;
-  gsap.fromTo(
-    inner,
-    { yPercent: -35, filter: 'brightness(0.35)' },
-    {
-      yPercent: 0,
-      filter: 'brightness(1)',
-      ease: 'none',
-      scrollTrigger: { trigger: footer, start: 'top bottom', end: 'bottom bottom', scrub: 0.25 },
-    },
-  );
+  if (!footer) return;
+  const cards = footer.querySelectorAll<HTMLElement>('[data-footer-card]');
+  const word = footer.querySelector<HTMLElement>('[data-footer-word]');
+
+  // tarjetas de acción: entran escalonadas, una vez (nunca quedan tapadas)
+  gsap.from(cards, {
+    y: 60,
+    autoAlpha: 0,
+    duration: 1,
+    ease: 'expo.out',
+    stagger: 0.1,
+    scrollTrigger: { trigger: footer, start: 'top 85%', once: true },
+  });
+  // palabra final: sube desde su máscara a medida que llegas al fondo
+  if (word) {
+    gsap.fromTo(
+      word,
+      { yPercent: 60 },
+      { yPercent: 0, ease: 'none', scrollTrigger: { trigger: word.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: 0.25 } },
+    );
+  }
 }
 
 /* Videos: reproducir solo cuando se ven --------------------------------- */

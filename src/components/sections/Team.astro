@@ -49,10 +49,13 @@ const initials = (n: string) =>
 </section>
 
 <style>
+  /* Al salir, la sección se aleja como una tarjeta (initClosing en sections.ts) */
   .team {
     background: var(--c-gold);
     color: var(--c-ink);
-    padding-block: 14rem 8rem;
+    padding-block: 14rem 12rem;
+    border-radius: 0 0 4rem 4rem;
+    transform-origin: 50% 0;
   }
   .team__head {
     row-gap: 2.4rem;
