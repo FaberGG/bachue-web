@@ -16,18 +16,18 @@ export const site = {
   location: 'Popayán, Cauca · Colombia',
 };
 
-/** Contacto: el correo del grupo aún no existe (checklist §9). */
+/**
+ * Contacto: no hay un buzón único del grupo, así que "Escríbenos" abre un
+ * correo dirigido a todo el equipo (correos institucionales de cada integrante,
+ * ver `team`). Si algún día existe un correo común, ponerlo en `email`.
+ */
 export const contact = {
-  email: '', // TODO: correo del grupo, p. ej. "hola@…"
-  // Mientras no haya correo, el CTA lleva al GitHub del Product Owner,
-  // punto de contacto con el cliente según la conformación del grupo.
+  email: '', // opcional: correo común del grupo, p. ej. "hola@…"
   fallbackUrl: 'https://github.com/FaberGG',
   fallbackLabel: 'GitHub del equipo',
   repoUrl: '', // TODO: repositorio público de la app (checklist §6)
   appUrl: 'https://orquidea-landing.vercel.app/',
 };
-
-export const contactHref = contact.email ? `mailto:${contact.email}` : contact.fallbackUrl;
 
 export const nav = [
   { label: 'Servicios', href: '#servicios' },
@@ -41,43 +41,51 @@ export const nav = [
 export type Service = {
   title: [string, string];
   text: string;
-  media: string; // clave de src/assets/media
+  /** phone: captura vertical de la app · browser: captura web · desktop: ilustración */
+  kind: 'phone' | 'browser' | 'desktop';
+  media?: string; // clave de src/assets/media (sin extensión)
+  url?: string; // texto de la barra del navegador
   alt: string;
   color: string;
 };
 
 export const services: Service[] = [
   {
-    title: ['Apps móviles', 'sin señal'],
-    text: 'Aplicaciones Android e iOS que siguen funcionando en el sendero, donde no llega la cobertura.',
-    media: 'C15-ficha-sin-conexion',
-    alt: 'Ficha de especie consultada sin conexión en la app La Orquídea',
+    title: ['Desarrollo', 'web'],
+    text: 'Sitios y plataformas web rápidos, accesibles y fáciles de mantener, como la landing de La Orquídea.',
+    kind: 'browser',
+    media: 'W01-landing-orquidea',
+    url: 'orquidea-landing.vercel.app',
+    alt: 'Landing de la app La Orquídea, con el título «Conoce el humedal» y fichas de especies',
     color: 'var(--c-leaf)',
   },
   {
-    title: ['Fichas', 'de especies'],
-    text: 'Cartillas digitales en lenguaje claro: fotos, taxonomía y el rol de cada especie en su ecosistema.',
-    media: 'C03-ficha-barranquero',
-    alt: 'Ficha del barranquero andino con su clasificación taxonómica',
+    title: ['Apps móviles', 'sin señal'],
+    text: 'Aplicaciones Android e iOS que siguen funcionando en el sendero, donde no llega la cobertura.',
+    kind: 'phone',
+    media: 'C15-ficha-sin-conexion',
+    alt: 'Ficha de especie consultada sin conexión en la app La Orquídea',
     color: 'var(--c-teal)',
+  },
+  {
+    title: ['Software', 'de escritorio'],
+    text: 'Aplicaciones para Windows, macOS y Linux cuando el trabajo necesita correr fuera del navegador.',
+    kind: 'desktop',
+    alt: 'Ilustración de una aplicación de escritorio',
+    color: 'var(--c-river)',
   },
   {
     title: ['Mapas', 'interactivos'],
     text: 'Recorridos georreferenciados con estaciones, puntos de interés y la ubicación del visitante.',
+    kind: 'phone',
     media: 'C06-mapa',
     alt: 'Mapa del sendero del humedal con sus estaciones',
-    color: 'var(--c-river)',
-  },
-  {
-    title: ['Códigos QR', 'en territorio'],
-    text: 'Del letrero físico a la información exacta del punto donde estás, sin escribir nada.',
-    media: 'C07-mapa-estacion',
-    alt: 'Estación del sendero abierta desde un código QR, con las especies que se pueden ver',
     color: 'var(--c-gold)',
   },
   {
     title: ['Ciencia', 'ciudadana'],
     text: 'Reportes de avistamientos que tu equipo modera, siempre separados del censo oficial.',
+    kind: 'phone',
     media: 'C13-nuevo-reporte',
     alt: 'Formulario para reportar un avistamiento con foto y clasificación',
     color: 'var(--c-orchid)',
@@ -85,6 +93,7 @@ export const services: Service[] = [
   {
     title: ['Paneles', 'de gestión'],
     text: 'Tu organización publica fichas, anuncios y contenido sin escribir una línea de código.',
+    kind: 'phone',
     media: 'C11-anuncios',
     alt: 'Sección de anuncios educativos administrada por el comité',
     color: 'var(--c-coral)',
@@ -168,16 +177,17 @@ export type Member = {
   role: string;
   bio: string;
   github: string;
+  email?: string;
   linkedin?: string;
 };
 
-/** Roles: esquema Scrum de la propuesta v2. Bios a partir de las hojas de vida. */
+/** Roles: definidos por el equipo (dic. 2026). Bios a partir de las hojas de vida. */
 export const team: Member[] = [
   {
     name: 'John Faber Navia Narváez',
     short: 'John Faber',
-    role: 'Product Owner · Desarrollador',
-    bio: 'Full-stack con foco en arquitecturas escalables y seguridad. Lleva la voz del cliente al backlog.',
+    role: 'Líder de proyecto · Desarrollador',
+    bio: 'Full-stack con foco en arquitecturas escalables y seguridad. Coordina el proyecto y la relación con el cliente.',
     github: 'FaberGG',
   },
   {
@@ -186,13 +196,15 @@ export const team: Member[] = [
     role: 'Analista · Desarrollador',
     bio: 'Backend y bases de datos, con experiencia en pruebas y microservicios con Docker.',
     github: 'SantiagoBastidas04',
+    email: 'santiagobastidas@unicauca.edu.co',
   },
   {
     name: 'María Alejandra Solarte Astaiza',
     short: 'María Alejandra',
-    role: 'Analista · Desarrolladora',
-    bio: 'Backend en Java y Spring Boot, con formación en analítica de datos e inteligencia artificial.',
+    role: 'Desarrolladora frontend',
+    bio: 'Construye interfaces claras y accesibles; con formación en analítica de datos e inteligencia artificial.',
     github: 'MariaAlejandraS',
+    email: 'msolarteastaiza@unicauca.edu.co',
     linkedin: 'https://linkedin.com/in/maria-alejandra-solarte-astaiza',
   },
   {
@@ -201,6 +213,7 @@ export const team: Member[] = [
     role: 'Scrum Master · Desarrollador',
     bio: 'Desarrollo web y liderazgo de equipos técnicos; organiza el NASA Space Apps Challenge en Popayán.',
     github: 'OtroMigala',
+    email: 'juanalejocardenas@unicauca.edu.co',
   },
   {
     name: 'Juan Sebastián Latorre Pantoja',
@@ -208,13 +221,15 @@ export const team: Member[] = [
     role: 'Tester · Desarrollador',
     bio: 'Backend con Spring Boot y .NET, frontend en React y Angular, automatización con GitHub Actions.',
     github: 'Jansbab',
+    email: 'juanlatorre@unicauca.edu.co',
   },
   {
     name: 'Andrés Daniel Medina Erazo',
     short: 'Andrés Daniel',
-    role: 'Tester · Desarrollador',
-    bio: 'Backend con NestJS y Spring Boot; pruebas automatizadas y calidad de software.',
+    role: 'Desarrollador frontend',
+    bio: 'Interfaces web con foco en la experiencia de uso; también pruebas automatizadas y calidad de software.',
     github: 'DANIELMEDINA0408',
+    email: 'andresdamedina@unicauca.edu.co',
   },
 ];
 
@@ -230,3 +245,11 @@ export const credits = {
     'Las fotos de especies que aparecen en las capturas provienen de observaciones de iNaturalist (CC BY, CC BY-SA y CC0); los autores se acreditan en la app.',
   copyright: `© ${new Date().getFullYear()} Bachué`,
 };
+
+/** Correos del equipo (los integrantes que tienen uno registrado). */
+export const teamEmails = team.flatMap((m) => (m.email ? [m.email] : []));
+
+/** "Escríbenos": correo común si existe; si no, un correo a todo el equipo. */
+export const contactHref = contact.email
+  ? `mailto:${contact.email}`
+  : `mailto:${teamEmails.join(',')}?subject=${encodeURIComponent('Hola, Bachué')}`;

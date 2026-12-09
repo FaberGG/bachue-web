@@ -1,5 +1,6 @@
 ---
 import Phone from '../ui/Phone.astro';
+import Window from '../ui/Window.astro';
 import { services } from '../../content/site';
 const total = String(services.length).padStart(2, '0');
 ---
@@ -29,8 +30,12 @@ const total = String(services.length).padStart(2, '0');
               </svg>
             </span>
             <p class="services__text">{s.text}</p>
-            <div class="services__mobile-media">
-              <Phone media={s.media} alt={s.alt} width={220} />
+            <div class:list={['services__mobile-media', { 'is-wide': s.kind !== 'phone' }]}>
+              {s.kind === 'phone' ? (
+                <Phone media={s.media!} alt={s.alt} width={220} />
+              ) : (
+                <Window variant={s.kind} media={s.media} alt={s.alt} url={s.url} width={360} />
+              )}
             </div>
           </li>
         ))
@@ -42,7 +47,11 @@ const total = String(services.length).padStart(2, '0');
         services.map((s, i) => (
           <div class:list={['services__panel', { 'is-active': i === 0 }]} style={`--panel: ${s.color}`} data-services-panel>
             <div class="services__panel-bg" />
-            <Phone media={s.media} alt="" width={360} class="services__phone" />
+            {s.kind === 'phone' ? (
+              <Phone media={s.media!} alt="" width={360} class="services__phone" />
+            ) : (
+              <Window variant={s.kind} media={s.media} url={s.url} width={640} class="services__window" />
+            )}
             <p class="services__caption">{s.text}</p>
           </div>
         ))
@@ -128,6 +137,9 @@ const total = String(services.length).padStart(2, '0');
   .services__mobile-media {
     grid-column: 2 / -1;
     width: 14rem;
+  }
+  .services__mobile-media.is-wide {
+    width: min(100%, 36rem);
   }
   .services__media {
     display: none;
@@ -223,6 +235,15 @@ const total = String(services.length).padStart(2, '0');
     }
     .services__panel.is-active :global(.services__phone) {
       transform: translateY(2%) rotate(-2deg);
+    }
+    :global(.services__window) {
+      position: relative;
+      width: 90%;
+      transform: translateY(6%) rotate(-3deg);
+      transition: transform 1.2s var(--ease-out-expo);
+    }
+    .services__panel.is-active :global(.services__window) {
+      transform: translateY(0) rotate(-2deg);
     }
     .services__caption {
       position: absolute;
