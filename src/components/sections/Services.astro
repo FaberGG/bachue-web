@@ -1,0 +1,237 @@
+---
+import Phone from '../ui/Phone.astro';
+import { services } from '../../content/site';
+const total = String(services.length).padStart(2, '0');
+---
+
+<section id="servicios" class="services section" data-nav="dark" aria-labelledby="services-title">
+  <div class="services__stage" data-services>
+    <header class="services__head">
+      <h2 id="services-title" class="eyebrow">Servicios</h2>
+      <p class="services__intro">Lo que construimos para organizaciones que cuidan un territorio.</p>
+    </header>
+
+    <ol class="services__list" data-services-list>
+      {
+        services.map((s, i) => (
+          <li class="services__item" style={`--hover-color: ${s.color}`} data-services-item>
+            <span class="services__index">
+              {String(i + 1).padStart(2, '0')}/{total}
+            </span>
+            <h3 class="services__title" data-services-title>
+              <span>{s.title[0]}</span>
+              <span>{s.title[1]}</span>
+            </h3>
+            <span class="services__dot" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect x="0.5" y="0.5" width="39" height="39" rx="19.5" />
+                <path d="M14 26 26 14M17 14h9v9" fill="none" />
+              </svg>
+            </span>
+            <p class="services__text">{s.text}</p>
+            <div class="services__mobile-media">
+              <Phone media={s.media} alt={s.alt} width={220} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="services__media" aria-hidden="true">
+      {
+        services.map((s, i) => (
+          <div class:list={['services__panel', { 'is-active': i === 0 }]} style={`--panel: ${s.color}`} data-services-panel>
+            <div class="services__panel-bg" />
+            <Phone media={s.media} alt="" width={360} class="services__phone" />
+            <p class="services__caption">{s.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--c-paper);
+    color: var(--c-ink);
+  }
+  .services__stage {
+    position: relative;
+    padding: 12rem var(--gutter) 10rem;
+  }
+  .services__head {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 6rem;
+    max-width: 44rem;
+  }
+  .services__intro {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .services__list {
+    display: grid;
+    gap: 4rem;
+  }
+  .services__item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 1.6rem;
+    row-gap: 1.6rem;
+    align-items: start;
+  }
+  .services__index {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--ls-ui);
+    padding-top: 0.6rem;
+  }
+  .services__title {
+    display: grid;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-size: var(--fs-shelf);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+    transform-origin: 0 50%;
+    will-change: transform;
+  }
+  .services__dot svg {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+  .services__dot rect {
+    fill: transparent;
+    stroke: currentColor;
+    transition:
+      fill var(--dur-fast) var(--ease-out-expo-soft),
+      stroke var(--dur-fast) var(--ease-out-expo-soft);
+  }
+  .services__dot path {
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .services__item:hover .services__dot rect,
+  .services__item.is-active .services__dot rect {
+    fill: var(--hover-color);
+    stroke: var(--hover-color);
+  }
+  .services__text {
+    grid-column: 2 / -1;
+    max-width: 38ch;
+    color: var(--c-ink-soft);
+  }
+  .services__mobile-media {
+    grid-column: 2 / -1;
+    width: 14rem;
+  }
+  .services__media {
+    display: none;
+  }
+
+  /* ---- Desktop: lista pineada con lupa + panel de medios ---- */
+  @media (min-width: 1025px) {
+    .services__stage {
+      height: 100vh;
+      padding: 0;
+      overflow: hidden;
+    }
+    .services__head {
+      position: absolute;
+      top: calc(var(--nav-h) + 2rem);
+      left: var(--gutter);
+      z-index: 2;
+      margin: 0;
+      max-width: 36rem;
+    }
+    .services__list {
+      position: absolute;
+      top: 0;
+      left: var(--gutter);
+      width: 56%;
+      gap: 0;
+      z-index: 2;
+      will-change: transform;
+    }
+    .services__item {
+      min-height: 12rem;
+      align-items: center;
+      cursor: default;
+      opacity: 0.32;
+      transition: opacity 0.5s var(--ease-out-sine);
+    }
+    .services__item.is-active,
+    .services__item:hover {
+      opacity: 1;
+    }
+    .services__index {
+      padding: 0;
+      width: 4.4rem;
+    }
+    .services__dot {
+      display: none;
+    }
+    .services__text,
+    .services__mobile-media {
+      display: none;
+    }
+    .services__media {
+      display: block;
+      position: absolute;
+      right: var(--gutter);
+      top: 50%;
+      width: 34%;
+      aspect-ratio: 4 / 5;
+      max-height: 76vh;
+      transform: translateY(-46%);
+    }
+    .services__panel {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.6s var(--ease-out-sine);
+    }
+    .services__panel.is-active {
+      opacity: 1;
+    }
+    .services__panel-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 2.4rem;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .services__panel-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(60% 50% at 80% 10%, rgb(255 255 255 / 0.25), transparent 70%),
+        repeating-linear-gradient(115deg, transparent 0 22px, rgb(255 255 255 / 0.06) 22px 23px);
+    }
+    :global(.services__phone) {
+      position: relative;
+      width: 46%;
+      transform: translateY(8%) rotate(-4deg);
+      transition: transform 1.2s var(--ease-out-expo);
+    }
+    .services__panel.is-active :global(.services__phone) {
+      transform: translateY(2%) rotate(-2deg);
+    }
+    .services__caption {
+      position: absolute;
+      left: 2.4rem;
+      right: 2.4rem;
+      bottom: -6.4rem;
+      font-size: var(--fs-body);
+      color: var(--c-ink-soft);
+      max-width: 40ch;
+    }
+  }
+</style>

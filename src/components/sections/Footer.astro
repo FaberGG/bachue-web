@@ -1,0 +1,247 @@
+---
+import Iso from '../ui/Iso.astro';
+import { site, nav, team, contact, contactHref, credits } from '../../content/site';
+
+const cards = [
+  {
+    title: contact.email ? 'Para escribirnos, es aquí.' : 'Encuéntranos en GitHub.',
+    link: contact.email || contact.fallbackLabel,
+    href: contactHref,
+    color: '--c-gold',
+  },
+  {
+    title: 'Conoce la app La Orquídea.',
+    link: 'orquidea-landing.vercel.app',
+    href: contact.appUrl,
+    color: '--c-leaf-light',
+  },
+  contact.repoUrl
+    ? { title: 'Mira el código.', link: 'Repositorio en GitHub', href: contact.repoUrl, color: '--c-orchid' }
+    : { title: 'Así trabajamos.', link: 'Ver el proceso', href: '#proceso', color: '--c-orchid' },
+];
+---
+
+<footer class="footer" data-footer data-nav="light">
+  <div class="footer__inner">
+    <ul class="footer__cards">
+      {
+        cards.map((c) => (
+          <li class="fcard" style={`--hover-color: var(${c.color})`}>
+            <a
+              href={c.href}
+              class="fcard__link"
+              data-cursor="link"
+              {.../^https?:/.test(c.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+            >
+              <span class="fcard__title">{c.title}</span>
+              <span class="fcard__cta">{c.link}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <Iso class="footer__iso" />
+        <p class="footer__slogan">{site.slogan}.</p>
+      </div>
+      <nav aria-label="Secciones (pie de página)">
+        <p class="eyebrow footer__heading">Secciones</p>
+        <ul class="footer__list">
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <p class="eyebrow footer__heading">Equipo en GitHub</p>
+        <ul class="footer__list">
+          {
+            team.map((m) => (
+              <li>
+                <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer">
+                  {m.short}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="footer__about">
+        <p class="eyebrow footer__heading">Desde</p>
+        <p>{site.location}</p>
+        <p class="footer__small">{credits.university}</p>
+      </div>
+    </div>
+
+    <p class="footer__word" data-fit aria-hidden="true">{site.name}</p>
+
+    <div class="footer__legal">
+      <p>{credits.copyright}</p>
+      <p class="footer__small">{credits.photos}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 1;
+    background: var(--c-river-deep);
+    color: var(--c-paper);
+    overflow: clip;
+  }
+  .footer__inner {
+    display: grid;
+    gap: 6rem;
+    padding: 6rem var(--gutter) 3rem;
+    will-change: transform;
+  }
+
+  .footer__cards {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .fcard {
+    flex: 1 1 0;
+    border-radius: 2rem;
+    background: rgb(243 247 242 / 0.08);
+    transition:
+      flex 0.65s var(--ease-out-quint),
+      background-color var(--dur-color) var(--ease-out-expo-soft),
+      color var(--dur-color) var(--ease-out-expo-soft);
+  }
+  .fcard:hover,
+  .fcard:focus-within {
+    background: var(--hover-color);
+    color: var(--c-ink);
+  }
+  .fcard__link {
+    display: grid;
+    gap: 3.2rem;
+    min-height: 20rem;
+    align-content: space-between;
+    padding: 3.2rem;
+  }
+  .fcard__title {
+    font-family: var(--ff-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-snug);
+    text-transform: uppercase;
+    max-width: 14ch;
+  }
+  .fcard__cta {
+    position: relative;
+    justify-self: start;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+  }
+  .fcard__cta::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.4rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .fcard:hover .fcard__cta::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  @media (min-width: 1025px) {
+    .footer__inner {
+      padding-top: 8rem;
+    }
+    .footer__cards {
+      display: flex;
+    }
+    .fcard:hover {
+      flex: 1.1 1 0;
+    }
+    .fcard:nth-child(2):hover {
+      flex: 1.35 1 0;
+    }
+  }
+
+  .footer__cols {
+    display: grid;
+    gap: 4rem 2.4rem;
+  }
+  @media (min-width: 768px) {
+    .footer__cols {
+      grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    }
+  }
+  .footer__brand {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+  :global(.footer__iso) {
+    width: 4.8rem;
+  }
+  .footer__slogan {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    font-weight: 500;
+    max-width: 18ch;
+  }
+  .footer__heading {
+    margin-bottom: 1.6rem;
+    opacity: 0.6;
+  }
+  .footer__list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .footer__list a {
+    display: inline-block;
+    font-weight: 600;
+    transition: transform 0.4s var(--ease-out-quad), color 0.4s var(--ease-out-quad);
+  }
+  .footer__list a:hover {
+    transform: translateX(0.6rem);
+    color: var(--c-gold);
+  }
+  .footer__about {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+  }
+  .footer__small {
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+    opacity: 0.65;
+  }
+
+  .footer__word {
+    font-family: var(--ff-display);
+    font-size: 25vw;
+    line-height: 0.78;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--c-leaf-light);
+    margin-left: -0.04em;
+  }
+  .footer__legal {
+    display: grid;
+    gap: 1rem;
+    padding-top: 2.4rem;
+    border-top: 1px solid rgb(243 247 242 / 0.2);
+    font-size: var(--fs-caption);
+  }
+  @media (min-width: 1025px) {
+    .footer__legal {
+      grid-template-columns: auto 1fr;
+      gap: 4rem;
+    }
+    .footer__legal .footer__small {
+      text-align: right;
+    }
+  }
+</style>

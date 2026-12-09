@@ -1,0 +1,142 @@
+---
+import Iso from '../ui/Iso.astro';
+import { manifesto, site } from '../../content/site';
+const chipColors = ['--c-leaf', '--c-teal', '--c-river', '--c-gold', '--c-orchid', '--c-coral', '--c-leaf-light'];
+---
+
+<section id="nosotros" class="manifesto section" data-nav="dark" aria-labelledby="manifesto-title">
+  <div class="manifesto__grid grid">
+    <p class="eyebrow manifesto__label">{manifesto.label}</p>
+    <h2 id="manifesto-title" class="h2 manifesto__title" data-split>{manifesto.title}</h2>
+
+    <div class="manifesto__iso" data-parallax="12">
+      <Iso />
+    </div>
+
+    <p class="lead manifesto__origin" data-reveal>{manifesto.origin}</p>
+
+    <div class="manifesto__cols">
+      <div data-reveal>
+        <h3 class="eyebrow">Misión</h3>
+        <p>{manifesto.mission}</p>
+      </div>
+      <div data-reveal>
+        <h3 class="eyebrow">Visión</h3>
+        <p>{manifesto.vision}</p>
+      </div>
+    </div>
+
+    <ul class="manifesto__values" aria-label="Valores">
+      {
+        manifesto.values.map((v, i) => (
+          <li class="chip" style={`--hover-color: var(${chipColors[i % chipColors.length]})`} data-reveal>
+            {v}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="manifesto__meta eyebrow">Estudiantes de Ingeniería de Sistemas · Universidad del Cauca · {site.location}</p>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    background: var(--c-paper);
+    color: var(--c-ink);
+    padding-block: 14rem 12rem;
+    overflow: clip;
+  }
+  .manifesto__grid {
+    row-gap: 4rem;
+    align-items: start;
+  }
+  .manifesto__label,
+  .manifesto__title,
+  .manifesto__origin,
+  .manifesto__cols,
+  .manifesto__values,
+  .manifesto__meta {
+    grid-column: 1 / -1;
+  }
+  .manifesto__iso {
+    display: none;
+  }
+  .manifesto__cols {
+    display: grid;
+    gap: 3.2rem;
+  }
+  .manifesto__cols h3 {
+    margin-bottom: 1.2rem;
+    color: var(--c-leaf);
+  }
+  .manifesto__cols p {
+    font-size: var(--fs-body-l);
+    line-height: var(--lh-body);
+    max-width: 44ch;
+  }
+  .manifesto__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .chip {
+    padding: 1rem 1.8rem;
+    border-radius: 99rem;
+    box-shadow: 0 0 0 1px rgb(14 27 26 / 0.25) inset;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    transition:
+      background-color var(--dur-color) var(--ease-out-expo-soft),
+      box-shadow var(--dur-color) var(--ease-out-expo-soft),
+      transform var(--dur-base) var(--ease-out-quint);
+  }
+  .chip:hover {
+    background: var(--hover-color);
+    box-shadow: 0 0 0 1px var(--hover-color) inset;
+    transform: scale(0.96);
+  }
+  .manifesto__meta {
+    opacity: 0.55;
+  }
+
+  @media (min-width: 768px) {
+    .manifesto__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1025px) {
+    .manifesto__label {
+      grid-column: 1 / 4;
+    }
+    .manifesto__title {
+      grid-column: 1 / 10;
+      grid-row: 2;
+    }
+    .manifesto__iso {
+      display: block;
+      grid-column: 10 / 13;
+      grid-row: 2 / 4;
+      justify-self: end;
+      width: min(100%, 22rem);
+    }
+    .manifesto__origin {
+      grid-column: 4 / 10;
+      grid-row: 3;
+      margin-top: 4rem;
+    }
+    .manifesto__cols {
+      grid-column: 4 / 12;
+      grid-row: 4;
+      margin-top: 4rem;
+    }
+    .manifesto__values {
+      grid-column: 4 / 13;
+      grid-row: 5;
+    }
+    .manifesto__meta {
+      grid-column: 4 / 13;
+      grid-row: 6;
+    }
+  }
+</style>

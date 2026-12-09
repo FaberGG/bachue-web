@@ -1,0 +1,35 @@
+---
+/**
+ * "Fondo vivo": canvas fijo detrás de todo (como el WebGL de la referencia),
+ * pero en 2D y con la gramática del isotipo: ríos que fluyen y nodos de circuito.
+ * Solo se ve en el hero y en los respiros; fuera de ellos deja de dibujar.
+ */
+---
+
+<div class="bg" aria-hidden="true">
+  <canvas class="bg__canvas"></canvas>
+  <div class="bg__grain"></div>
+</div>
+
+<style>
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(120% 80% at 80% 10%, rgb(5 122 152 / 0.35), transparent 60%),
+      radial-gradient(90% 70% at 10% 90%, rgb(39 158 104 / 0.3), transparent 60%),
+      var(--c-forest);
+  }
+  .bg__canvas {
+    width: 100%;
+    height: 100%;
+  }
+  .bg__grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+</style>

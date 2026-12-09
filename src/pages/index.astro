@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/sections/Services.astro';
+import Breather from '../components/sections/Breather.astro';
+import Manifesto from '../components/sections/Manifesto.astro';
+import CaseStudy from '../components/sections/CaseStudy.astro';
+import Process from '../components/sections/Process.astro';
+import Team from '../components/sections/Team.astro';
+import ContactCta from '../components/sections/ContactCta.astro';
+import Footer from '../components/sections/Footer.astro';
+import { breathers } from '../content/site';
 ---
 
 <Layout>
-	<Welcome />
+  <Hero />
+  <Services />
+  <Breather text={breathers.first} state={1} />
+  <Manifesto />
+  <CaseStudy />
+  <Breather text={breathers.second} align="right" state={0} />
+  <Process />
+  <Team />
+  <ContactCta />
+  <Footer slot="footer" />
 </Layout>

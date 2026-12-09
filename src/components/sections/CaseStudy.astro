@@ -1,0 +1,272 @@
+---
+import Phone from '../ui/Phone.astro';
+import ButtonPill from '../ui/ButtonPill.astro';
+import { caseStudy, contact } from '../../content/site';
+import orquideaLogo from '../../assets/brand/la-orquidea.svg';
+---
+
+<section id="proyecto" class="case section" data-nav="dark" aria-labelledby="case-title">
+  <div class="case__stage" data-case>
+    <div class="case__word-wrap">
+      <p class="eyebrow case__label">{caseStudy.label}</p>
+      <h2 id="case-title" class="case__word" data-fit data-fit-max="0.92">{caseStudy.word}</h2>
+      <p class="eyebrow case__client">{caseStudy.client}</p>
+    </div>
+
+    <ul class="case__cards" data-case-cards>
+      <li class="card card--text card--a" data-case-card>
+        <img class="card__logo" src={orquideaLogo.src} alt="Logo de la app La Orquídea" width="56" height="56" loading="lazy" />
+        <h3 class="eyebrow">El reto</h3>
+        <p>{caseStudy.challenge}</p>
+      </li>
+
+      <li class="card card--media card--b" style="--panel: var(--c-leaf)" data-case-card data-cursor="view" data-cursor-label="App">
+        <div class="card__media" data-media-parallax>
+          <Phone media="C01-inicio" alt="Pantalla de inicio de la app con el listado de especies" width={260} class="card__phone card__phone--1" />
+          <Phone media="C03-ficha-barranquero" alt="Ficha del barranquero andino" width={260} class="card__phone card__phone--2" />
+        </div>
+      </li>
+
+      <li class="card card--text card--c" data-case-card>
+        <h3 class="eyebrow">La solución</h3>
+        <p>{caseStudy.solution}</p>
+      </li>
+
+      <li class="card card--media card--d" style="--panel: var(--c-river)" data-case-card>
+        <div class="card__media" data-media-parallax>
+          <div class="vphone">
+          <video
+            class="card__video"
+            src="/media/V01-explorar-fichas-web.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Video: explorando las fichas de especies en la versión web"
+            data-autoplay></video>
+          </div>
+        </div>
+      </li>
+
+      <li class="card card--text card--stats card--e" data-case-card>
+        <h3 class="eyebrow">En cifras</h3>
+        <dl class="stats">
+          {
+            caseStudy.stats.map((s) => (
+              <div class="stats__item">
+                <dt class="stats__value">{s.value}</dt>
+                <dd class="stats__label">{s.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </li>
+
+      <li class="card card--media card--f" style="--panel: var(--c-gold)" data-case-card>
+        <div class="card__media" data-media-parallax>
+          <Phone media="C12-comunidad" alt="Muro de la comunidad con avistamientos reportados" width={260} class="card__phone card__phone--1" />
+          <Phone media="C13-nuevo-reporte" alt="Formulario para un nuevo reporte" width={260} class="card__phone card__phone--2" />
+        </div>
+      </li>
+
+      <li class="card card--text card--dark card--g" data-case-card>
+        <h3 class="eyebrow">El resultado</h3>
+        <p>{caseStudy.closing}</p>
+        <div class="card__ctas">
+          <ButtonPill href={contact.appUrl} variant="paper">Ver la app</ButtonPill>
+          {contact.repoUrl && <ButtonPill href={contact.repoUrl} variant="outline">Ver el repositorio</ButtonPill>}
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .case {
+    background: var(--c-paper);
+    color: var(--c-ink);
+  }
+  .case__stage {
+    position: relative;
+    padding: 12rem var(--gutter) 10rem;
+  }
+  .case__word-wrap {
+    display: grid;
+    gap: 1.6rem;
+    margin-bottom: 4rem;
+  }
+  .case__word {
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-size: 17vw;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--c-leaf);
+  }
+  .case__client {
+    opacity: 0.6;
+  }
+
+  .case__cards {
+    display: grid;
+    gap: 2rem;
+  }
+  .card {
+    border-radius: 2.4rem;
+    overflow: hidden;
+  }
+  .card--text {
+    display: grid;
+    gap: 1.6rem;
+    align-content: start;
+    padding: 3.2rem;
+    background: var(--c-white);
+    box-shadow: 0 2rem 5rem -3rem rgb(14 27 26 / 0.35);
+  }
+  .card--text p {
+    font-size: var(--fs-body-l);
+    line-height: var(--lh-body);
+  }
+  .card--text .eyebrow {
+    color: var(--c-leaf);
+  }
+  .card__logo {
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 1.4rem;
+  }
+  .card--dark {
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+  .card--dark .eyebrow {
+    color: var(--c-gold);
+  }
+  .card__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .card--media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--panel);
+  }
+  .card__media {
+    position: absolute;
+    inset: -12% 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6%;
+    transition: transform 0.7s var(--ease-media);
+  }
+  .card--media:hover .card__media {
+    scale: 1.05;
+  }
+  :global(.card__phone) {
+    width: 30%;
+  }
+  :global(.card__phone--1) {
+    transform: translateY(6%) rotate(-3deg);
+  }
+  :global(.card__phone--2) {
+    transform: translateY(-6%) rotate(3deg);
+  }
+  /* video vertical (540×1200) dentro del mismo marco que Phone.astro */
+  .vphone {
+    height: 70%;
+    aspect-ratio: 540 / 1200;
+    padding: 0.7rem;
+    border-radius: 2.6rem;
+    background: var(--c-ink);
+    box-shadow: 0 3rem 6rem -2rem rgb(6 30 28 / 0.45);
+    rotate: -3deg;
+  }
+  .card__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2rem;
+    background: var(--c-paper);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem 2rem;
+    margin: 0;
+  }
+  .stats__value {
+    font-family: var(--ff-display);
+    font-size: clamp(5rem, 5vw, 8rem);
+    line-height: 0.85;
+    color: var(--c-river);
+  }
+  .stats__label {
+    margin: 0.6rem 0 0;
+    font-size: var(--fs-body);
+    font-weight: 600;
+  }
+
+  /* ---- Desktop: palabra gigante pineada + tarjetas con parallax diferencial ---- */
+  @media (min-width: 1025px) {
+    .case__stage {
+      height: 100vh;
+      padding: 0;
+      overflow: hidden;
+    }
+    .case__word-wrap {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: calc(var(--nav-h) + 1rem) var(--gutter) 4rem;
+      align-content: center;
+    }
+    .case__word {
+      font-size: 19vw;
+    }
+    .case__cards {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+    .card {
+      position: absolute;
+      top: 0;
+      will-change: transform;
+    }
+    .card--text {
+      width: 30vw;
+      max-width: 48rem;
+    }
+    .card--media {
+      width: 38vw;
+    }
+    .card--a {
+      left: 16%;
+    }
+    .card--b {
+      left: 54%;
+    }
+    .card--c {
+      left: 8%;
+    }
+    .card--d {
+      left: 52%;
+    }
+    .card--e {
+      left: 18%;
+    }
+    .card--f {
+      left: 56%;
+    }
+    .card--g {
+      left: 30%;
+    }
+  }
+</style>

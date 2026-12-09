@@ -1,0 +1,28 @@
+---
+/** Isotipo de Bachué en línea (hoja + río + circuitos). */
+import raw from '../../assets/brand/bachue-iso.svg?raw';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = '', label } = Astro.props;
+
+const svg = raw
+  .replace(/<\?xml[^>]*>/, '')
+  .replace(/<!DOCTYPE[^>]*>/, '')
+  .replace(/xmlns:affinity="[^"]*"/, '')
+  .replace(
+    /<svg width="100%" height="100%"/,
+    `<svg class="iso ${className}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'}`,
+  );
+---
+
+<Fragment set:html={svg} />
+
+<style is:global>
+  svg.iso {
+    height: auto;
+    aspect-ratio: 192 / 297;
+  }
+</style>

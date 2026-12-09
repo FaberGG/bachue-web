@@ -1,0 +1,37 @@
+---
+/** Respiro: ventana transparente de 100vh que deja ver el fondo vivo. */
+interface Props {
+  text: string;
+  align?: 'left' | 'right';
+  state?: 0 | 1;
+}
+const { text, align = 'left', state = 0 } = Astro.props;
+---
+
+<div class:list={['breather', `breather--${align}`]} data-bg-window data-nav="light" data-bg-state={state}>
+  <p class="breather__text h2" data-split>{text}</p>
+</div>
+
+<style>
+  .breather {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    min-height: 70vh;
+    padding: 8rem var(--gutter);
+    color: var(--c-paper);
+  }
+  @media (min-width: 1025px) {
+    .breather {
+      min-height: 100vh;
+    }
+  }
+  .breather__text {
+    max-width: 14ch;
+  }
+  .breather--right {
+    justify-content: flex-end;
+    text-align: right;
+  }
+</style>

@@ -1,0 +1,51 @@
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__dot"><span class="cursor__label"></span></div>
+</div>
+
+<style>
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    pointer-events: none;
+    display: none;
+  }
+  :global(html.has-cursor) .cursor {
+    display: block;
+  }
+  .cursor__dot {
+    position: absolute;
+    width: 6.4rem;
+    height: 6.4rem;
+    margin: -3.2rem 0 0 -3.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--c-gold);
+    transform: scale(0.19);
+    transition: transform 0.5s var(--ease-out-quint), background-color 0.4s var(--ease-out-sine);
+    mix-blend-mode: normal;
+  }
+  .cursor__label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+    color: var(--c-ink);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-out-sine);
+  }
+  :global(.cursor.is-link) .cursor__dot {
+    transform: scale(0.55);
+  }
+  :global(.cursor.is-view) .cursor__dot {
+    transform: scale(1);
+  }
+  :global(.cursor.is-view) .cursor__label {
+    opacity: 1;
+  }
+  :global(.cursor.is-hidden) .cursor__dot {
+    transform: scale(0);
+  }
+</style>

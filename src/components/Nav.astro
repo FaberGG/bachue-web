@@ -1,0 +1,281 @@
+---
+import Iso from './ui/Iso.astro';
+import { nav, site, contactHref, contact } from '../content/site';
+
+const hoverColors = ['--c-leaf', '--c-teal', '--c-river', '--c-gold', '--c-orchid', '--c-coral'];
+---
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label={`${site.name}, ir al inicio`} data-cursor="link">
+      <Iso class="nav__iso" />
+      <span class="nav__word">{site.name}</span>
+    </a>
+
+    <div class="nav__actions">
+      <a class="nav__cta" href={contactHref} data-cursor="link" {...contact.email ? {} : { target: '_blank', rel: 'noopener noreferrer' }}>
+        Hablemos
+      </a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-cursor="link">
+        <span class="sr-only">Abrir menú</span>
+        <span class="nav__line" aria-hidden="true"></span>
+        <span class="nav__line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu__inner">
+      <nav aria-label="Secciones">
+        <ol class="menu__list">
+          {
+            nav.map((item, i) => (
+              <li style={`--hover-color: var(${hoverColors[i % hoverColors.length]})`}>
+                <a class="menu__link" href={item.href} data-cursor="link">
+                  <span class="menu__index">0{i + 1}</span>
+                  <span class="menu__label">{item.label}</span>
+                  <span class="menu__dot" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="40" height="40">
+                      <rect x="0.5" y="0.5" width="39" height="39" rx="19.5" />
+                      <path d="M14 26 26 14M17 14h9v9" fill="none" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="menu__aside">
+        <p class="menu__slogan">{site.slogan}.</p>
+        <p class="menu__meta">{site.descriptor} · {site.location}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .skip {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 30;
+    padding: 1rem 1.6rem;
+    border-radius: 99rem;
+    background: var(--c-gold);
+    color: var(--c-ink);
+    font-weight: 600;
+    transform: translateY(-200%);
+    transition: transform 0.3s var(--ease-out-quint);
+  }
+  .skip:focus {
+    transform: translateY(0);
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    color: var(--nav-color);
+    transition: color 0.6s var(--ease-out-quint);
+  }
+  .nav__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.4rem var(--gutter);
+  }
+
+  .nav__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform var(--dur-hero) var(--ease-out-expo) 0.25s;
+  }
+  :global(.nav__iso) {
+    width: 2.4rem;
+  }
+  .nav__word {
+    font-family: var(--ff-display);
+    font-size: 2.6rem;
+    line-height: 1;
+    padding-top: 0.2em;
+  }
+  :global(html.logo-hidden) .nav__logo {
+    transform: translateY(-160%);
+    transition: transform 0.6s var(--ease-in-quad);
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav__cta {
+    display: none;
+    padding: 1.1rem 2.2rem;
+    border-radius: 99rem;
+    box-shadow: 0 0 0 1px currentColor inset;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+    transition:
+      transform var(--dur-base) var(--ease-out-quint),
+      background-color var(--dur-color) var(--ease-out-expo-soft),
+      color var(--dur-color) var(--ease-out-expo-soft);
+  }
+  .nav__cta:hover {
+    transform: scale(0.95);
+    background: var(--c-gold);
+    color: var(--c-ink);
+    box-shadow: none;
+  }
+  @media (min-width: 768px) {
+    .nav__cta {
+      display: inline-block;
+    }
+  }
+
+  .nav__burger {
+    position: relative;
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+  .nav__line {
+    position: absolute;
+    left: 0.4rem;
+    right: 0.4rem;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform var(--dur-slow) var(--ease-out-quint);
+  }
+  .nav__line:first-of-type {
+    top: calc(50% - 0.45rem);
+  }
+  .nav__line:last-of-type {
+    top: calc(50% + 0.45rem);
+  }
+  .nav__burger:hover .nav__line:first-of-type {
+    transform: translateY(-0.35rem);
+  }
+  .nav__burger:hover .nav__line:last-of-type {
+    transform: translateY(0.35rem);
+  }
+  :global(html.menu-open) .nav__line:first-of-type {
+    transform: translateY(0.45rem) rotate(45deg);
+  }
+  :global(html.menu-open) .nav__line:last-of-type {
+    transform: translateY(-0.45rem) rotate(-45deg);
+  }
+
+  /* ---- Overlay ---- */
+  :global(html.menu-open) .nav {
+    color: var(--c-ink);
+  }
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    background: rgb(14 27 26 / 0);
+    visibility: hidden;
+    transition:
+      background-color var(--dur-slow) var(--ease-out-quint),
+      visibility 0s linear var(--dur-slow);
+  }
+  .menu[hidden] {
+    display: none;
+  }
+  :global(html.menu-open) .menu {
+    background: rgb(14 27 26 / 0.8);
+    visibility: visible;
+    transition:
+      background-color var(--dur-slow) var(--ease-out-quint),
+      visibility 0s;
+  }
+  .menu__inner {
+    display: grid;
+    gap: 4rem;
+    padding: calc(var(--nav-h) + 2rem) var(--gutter) 4rem;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    transform: translateY(-100%);
+    transition: transform var(--dur-slow) var(--ease-out-quint);
+  }
+  :global(html.menu-open) .menu__inner {
+    transform: translateY(0);
+  }
+  @media (min-width: 1025px) {
+    .menu__inner {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+    }
+  }
+
+  .menu__list li {
+    border-top: 1px solid rgb(14 27 26 / 0.12);
+  }
+  .menu__link {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.4rem 0;
+  }
+  .menu__index {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    opacity: 0.5;
+  }
+  .menu__label {
+    flex: 1;
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 3.9vw, 5.6rem);
+    line-height: var(--lh-snug);
+    text-transform: uppercase;
+    padding-top: 0.12em;
+  }
+  .menu__dot svg {
+    width: 4rem;
+    height: 4rem;
+  }
+  .menu__dot rect {
+    fill: transparent;
+    stroke: currentColor;
+    transition:
+      fill var(--dur-color) var(--ease-out-expo-soft),
+      stroke var(--dur-color) var(--ease-out-expo-soft);
+  }
+  .menu__dot path {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transition: stroke var(--dur-color) var(--ease-out-expo-soft);
+  }
+  .menu__link:hover .menu__dot rect,
+  .menu__link:focus-visible .menu__dot rect {
+    fill: var(--hover-color);
+    stroke: var(--hover-color);
+  }
+  .menu__link:hover .menu__dot path {
+    stroke: var(--c-ink);
+  }
+  .menu__aside {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .menu__slogan {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    font-weight: 500;
+  }
+  .menu__meta {
+    font-size: var(--fs-caption);
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+</style>

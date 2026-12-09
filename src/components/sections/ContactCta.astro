@@ -1,0 +1,84 @@
+---
+import Phone from '../ui/Phone.astro';
+import ButtonPill from '../ui/ButtonPill.astro';
+import { cta, contact, contactHref } from '../../content/site';
+---
+
+<section id="contacto" class="cta section" data-nav="dark" aria-labelledby="cta-title">
+  <div class="cta__float" aria-hidden="true">
+    <Phone media="C10-componente-agua" alt="" width={220} class="cta__phone cta__phone--a" />
+    <Phone media="C07-mapa-estacion" alt="" width={180} class="cta__phone cta__phone--b" />
+    <Phone media="C15-ficha-sin-conexion" alt="" width={140} class="cta__phone cta__phone--c" />
+  </div>
+
+  <div class="cta__content">
+    <h2 id="cta-title" class="cta__title display" data-split>{cta.title}</h2>
+    <p class="lead cta__text" data-reveal>{cta.text}</p>
+    <div data-reveal>
+      <ButtonPill href={contactHref} variant="ink">
+        {contact.email ? cta.button : `${cta.button} en GitHub`}
+      </ButtonPill>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    background: var(--c-gold);
+    color: var(--c-ink);
+    padding: 10rem var(--gutter) 16rem;
+    overflow: clip;
+    text-align: center;
+  }
+  .cta__content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 3.2rem;
+  }
+  .cta__title {
+    font-size: var(--fs-display);
+  }
+  .cta__text {
+    max-width: 34ch;
+  }
+  .cta__float {
+    display: none;
+  }
+  @media (min-width: 1025px) {
+    .cta {
+      padding-block: 16rem 20rem;
+    }
+    .cta__float {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+    :global(.cta__phone) {
+      position: absolute;
+    }
+    :global(.cta__phone--a) {
+      width: 15rem;
+      left: 6%;
+      top: 18%;
+      rotate: -8deg;
+      animation: float-big 6s var(--ease-in-out-quad) infinite;
+    }
+    :global(.cta__phone--b) {
+      width: 12rem;
+      right: 9%;
+      top: 12%;
+      rotate: 7deg;
+      animation: float-big 3s var(--ease-in-out-quad) infinite;
+    }
+    :global(.cta__phone--c) {
+      width: 9rem;
+      right: 20%;
+      bottom: 14%;
+      rotate: -4deg;
+      animation: float-small 4.5s var(--ease-in-out-quad) infinite;
+    }
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+import { process } from '../../content/site';
+const colors = ['--c-leaf', '--c-teal', '--c-river', '--c-gold'];
+---
+
+<section id="proceso" class="process section" data-nav="light" aria-labelledby="process-title">
+  <div class="process__head grid">
+    <h2 id="process-title" class="h2 process__title" data-split>{process.title}</h2>
+    <p class="lead process__intro" data-reveal>{process.intro}</p>
+  </div>
+
+  <ol class="process__accordion" data-accordion>
+    {
+      process.phases.map((p, i) => (
+        <li class:list={['phase', { 'is-active': i === 0 }]} style={`--phase: var(${colors[i]})`} data-phase>
+          <button class="phase__trigger" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`phase-${i}`} data-cursor="link">
+            <span class="phase__index">{p.index}</span>
+            <span class="phase__title">{p.title}</span>
+          </button>
+          <div class="phase__body" id={`phase-${i}`}>
+            <p>{p.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <ul class="process__guarantees">
+    {process.guarantees.map((g) => <li data-reveal>{g}</li>)}
+  </ul>
+</section>
+
+<style>
+  .process {
+    background: var(--c-ink);
+    color: var(--c-paper);
+    padding-block: 14rem 12rem;
+  }
+  .process__head {
+    row-gap: 3rem;
+    margin-bottom: 6rem;
+  }
+  .process__title,
+  .process__intro {
+    grid-column: 1 / -1;
+  }
+  .process__intro {
+    max-width: 34ch;
+    opacity: 0.85;
+  }
+  @media (min-width: 1025px) {
+    .process__title {
+      grid-column: 1 / 8;
+    }
+    .process__intro {
+      grid-column: 8 / 13;
+      align-self: end;
+    }
+  }
+
+  .process__accordion {
+    display: grid;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+  }
+  .phase {
+    position: relative;
+    border-radius: 2.4rem;
+    background: rgb(243 247 242 / 0.06);
+    color: var(--c-paper);
+    overflow: hidden;
+    transition:
+      background-color 1s var(--ease-out-quint),
+      color var(--dur-color) var(--ease-out-quint),
+      flex-basis 1.4s var(--ease-out-quint),
+      flex-grow 1.4s var(--ease-out-quint);
+  }
+  .phase.is-active {
+    background: var(--phase);
+    color: var(--c-ink);
+  }
+  .phase__trigger {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6rem;
+    width: 100%;
+    padding: 2.8rem 3.2rem;
+    text-align: left;
+  }
+  .phase__index {
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    letter-spacing: var(--ls-ui);
+  }
+  .phase__title {
+    font-family: var(--ff-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-snug);
+    text-transform: uppercase;
+  }
+  .phase__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    padding-inline: 3.2rem;
+    transition:
+      grid-template-rows 0.9s var(--ease-out-quint),
+      opacity 0.2s var(--ease-out-sine);
+  }
+  .phase__body p {
+    overflow: hidden;
+    font-size: var(--fs-body-l);
+    line-height: var(--lh-body);
+    max-width: 32ch;
+  }
+  .phase.is-active .phase__body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding-bottom: 3.2rem;
+    transition:
+      grid-template-rows 0.9s var(--ease-out-quint),
+      opacity 0.75s var(--ease-out-sine) 0.25s;
+  }
+
+  @media (min-width: 1025px) {
+    .process__accordion {
+      display: flex;
+      gap: 1.2rem;
+      height: 52rem;
+    }
+    .phase {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1 1 0;
+    }
+    .phase.is-active {
+      flex: 2.6 1 0;
+    }
+    .phase__trigger {
+      flex-direction: column;
+      gap: 2rem;
+      padding: 3.2rem;
+    }
+    /* fase cerrada: título en vertical (cabe en la columna angosta) */
+    .phase:not(.is-active) .phase__title {
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      align-self: flex-start;
+    }
+    .phase__body {
+      grid-template-rows: 1fr;
+    }
+    .phase__body p {
+      max-width: 30ch;
+      min-width: 26rem;
+    }
+  }
+
+  .process__guarantees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3.2rem;
+    margin-top: 4rem;
+    padding-inline: var(--gutter);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .process__guarantees li::before {
+    content: '';
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 1rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--c-leaf-light);
+    vertical-align: 0.1em;
+  }
+</style>
